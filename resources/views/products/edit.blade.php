@@ -14,17 +14,20 @@
                             @method('PUT')
                             <div>
                                 <label>Name:</label>
-                                <input type="text" name="name" value="{{$product->name}}">
+                                <input type="text" name="name" value="{{ old('name', $product->name) }}">
+                                @error('name')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
                     <div>
                         <label>Description:</label>
-                        <textarea name="description">{{ $product->description}}</textarea>
+                        <textarea name="description">{{ old('description', $product->description) }}</textarea>
+                        @error('description')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
                     <div>
                         <label>Price:</label>
-                        <input type="text" name="price" value="{{$product->price}}">
+                        <input type="text" name="price" value="{{ old('price', $product->price) }}">
+                        @error('price')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
-                    <button type="sumbit">Update</button>
+                    <button type="submit">Update</button>
                 </form>
                 </div>
                 </div>

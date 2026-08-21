@@ -33,7 +33,7 @@
                                 <form action="{{ route('products.destroy', $product->id)}}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="sumbit">Delete</button>
+                                    <button type="submit">Delete</button>
                                </form>
                                </td>
                           </tr>

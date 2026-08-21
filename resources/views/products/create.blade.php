@@ -13,17 +13,20 @@
                             @csrf
                             <div>
                                 <label>Name:</label>
-                                <input type="text" name="name">
+                                <input type="text" name="name" value="{{ old('name') }}">
+                                @error('name')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
                     <div>
                         <label>Description:</label>
-                        <textarea name="description"></textarea>
+                        <textarea name="description">{{ old('description') }}</textarea>
+                        @error('description')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
                     <div>
                         <label>Price:</label>
-                        <input type="text" name="price">
+                        <input type="text" name="price" value="{{ old('price') }}">
+                        @error('price')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
-                    <button type="sumbit">Create</button>
+                    <button type="submit">Create</button>
                 </form>
                 </div>
                 </div>

@@ -2,17 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
 class ProductController extends Controller
 {
+    /**
+     * Validation rules shared by store() and update().
+     */
+    private const RULES = [
+        'name' => 'required',
+        'description' => 'required',
+        'price' => 'required|numeric',
+    ];
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $products = Product::all();
-       return view('products.products', compact('products'));
+
+        return view('products.products', compact('products'));
     }
 
     /**
@@ -20,9 +32,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        $products = Product::all();
-       // dd($products);
-        return view('products.create', compact('products'));
+        return view('products.create');
     }
 
     /**
@@ -30,13 +40,9 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'price' => 'required|numeric',
-        ]);
-        Product::create($request->all());
-        return redirect()->route('products.index')->with('sucess','Product created sucessfully.');
+        Product::create($request->validate(self::RULES));
+
+        return $this->redirectToIndex('Product created successfully.');
     }
 
     /**
@@ -44,7 +50,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        return view('products.show',compact('product'));
+        return view('products.show', compact('product'));
     }
 
     /**
@@ -52,7 +58,7 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        return view('products.edit',compact('product'));
+        return view('products.edit', compact('product'));
     }
 
     /**
@@ -60,13 +66,9 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'price' => 'required|numeric',
-        ]);
-        $product->update($request->all());
-        return redirect()->route('products.index')->with('success', 'Product updated successfully.');
+        $product->update($request->validate(self::RULES));
+
+        return $this->redirectToIndex('Product updated successfully.');
     }
 
     /**
@@ -75,7 +77,12 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
-        return redirect()->route('products.index')->with('success', 'Product deleted successfully.');
-    }
+
+        return $this->redirectToIndex('Product deleted successfully.');
     }
 
+    private function redirectToIndex(string $message): RedirectResponse
+    {
+        return redirect()->route('products.index')->with('success', $message);
+    }
+}

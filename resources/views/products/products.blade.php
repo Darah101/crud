@@ -6,11 +6,13 @@
                         <h1 class="mt-4">Products</h1>
                         <ol class="breadcrumb mb-4">
                             <li class="breadcrumb-item active">List of Products</li>
+                            @auth
                             <li class="breadcrumb-item">
                                 <a href="/products/create" class="btn btn-info">
                                     Create Product
                                 </a>
                             </li>
+                            @endauth
                         </ol>
 
                     <div class="card">
@@ -29,12 +31,14 @@
                                <td>{{$product->price}}</td>
                                <td>
                                 <a href="{{ route('products.show', $product->id)}}">View</a>
+                                @auth
                                 <a href="{{ route('products.edit', $product->id)}}">Edit</a>
                                 <form action="{{ route('products.destroy', $product->id)}}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="sumbit">Delete</button>
+                                    <button type="submit">Delete</button>
                                </form>
+                                @endauth
                                </td>
                           </tr>
 

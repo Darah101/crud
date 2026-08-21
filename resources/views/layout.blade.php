@@ -32,7 +32,16 @@
                         <li><a class="dropdown-item" href="#!">Settings</a></li>
                         <li><a class="dropdown-item" href="#!">Activity Log</a></li>
                         <li><hr class="dropdown-divider" /></li>
-                        <li><a class="dropdown-item" href="#!">Logout</a></li>
+                        @auth
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button class="dropdown-item" type="submit">Logout</button>
+                            </form>
+                        </li>
+                        @else
+                        <li><a class="dropdown-item" href="{{ route('login') }}">Login</a></li>
+                        @endauth
                     </ul>
                 </li>
             </ul>
@@ -56,7 +65,7 @@
                     </div>
                     <div class="sb-sidenav-footer">
                         <div class="small">Logged in as:</div>
-                        Start Bootstrap
+                        {{ auth()->user()?->name ?? 'Guest' }}
                     </div>
                 </nav>
             </div>

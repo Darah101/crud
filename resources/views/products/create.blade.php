@@ -9,6 +9,13 @@
                         </ol>
                     <div class="card">
                         <h1> Create Product </h1>
+                        @if ($errors->any())
+                            <ul class="text-danger">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
                         <form action="{{ route('products.store')}}" method="POST">
                             @csrf
                             <div>
@@ -23,7 +30,7 @@
                         <label>Price:</label>
                         <input type="text" name="price">
                     </div>
-                    <button type="sumbit">Create</button>
+                    <button type="submit">Create</button>
                 </form>
                 </div>
                 </div>

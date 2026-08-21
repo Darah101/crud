@@ -30,12 +30,7 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'price' => 'required|numeric',
-        ]);
-        Product::create($request->all());
+        Product::create($this->validateProduct($request));
         return redirect()->route('products.index')->with('sucess','Product created sucessfully.');
     }
 
@@ -60,12 +55,7 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'price' => 'required|numeric',
-        ]);
-        $product->update($request->all());
+        $product->update($this->validateProduct($request));
         return redirect()->route('products.index')->with('success', 'Product updated successfully.');
     }
 
@@ -77,5 +67,19 @@ class ProductController extends Controller
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Product deleted successfully.');
     }
+
+    /**
+     * Validate the product payload and return only the validated attributes.
+     *
+     * @return array<string, mixed>
+     */
+    private function validateProduct(Request $request): array
+    {
+        return $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:2000',
+            'price' => 'required|numeric|min:0|max:999999.99',
+        ]);
     }
+}
 
